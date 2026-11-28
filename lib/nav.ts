@@ -1,5 +1,6 @@
 export const navLinks = [
   { label: "Treatments", href: "/treatments" },
+  { label: "Dentists", href: "/dentists" },
   { label: "Patient Stories", href: "/patient-stories" },
   { label: "Case Study", href: "/case-study" },
   { label: "Dental Tourism", href: "/dental-tourism" },
