@@ -1,13 +1,14 @@
 import type { NextConfig } from "next";
 import path from "path";
 
+const isProd = process.env.NODE_ENV === 'production';
+
 const nextConfig: NextConfig = {
   turbopack: {
     root: path.join(__dirname),
 
   },
-  // basePath: "/spreadingSmiles", // Commented for local development
-  // Uncomment basePath when deploying to production subdirectory
+  basePath: isProd ? "/spreadingSmiles" : "",
 
   trailingSlash: true,
 
