@@ -6,7 +6,8 @@ const nextConfig: NextConfig = {
     root: path.join(__dirname),
 
   },
-  basePath: "/spreadingSmiles",
+  // basePath: "/spreadingSmiles", // Commented for local development
+  // Uncomment basePath when deploying to production subdirectory
 
   trailingSlash: true,
 
