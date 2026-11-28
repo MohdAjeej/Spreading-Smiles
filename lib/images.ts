@@ -7,6 +7,14 @@ function unsplash(id: string, w = 1600, q = 80): string {
   return `https://images.unsplash.com/${id}?auto=format&fit=crop&w=${w}&q=${q}`;
 }
 
+// Helper function to handle local image paths
+// Works with or without basePath in next.config.ts
+function localImage(path: string): string {
+  // Remove leading slash if present
+  const cleanPath = path.startsWith('/') ? path.slice(1) : path;
+  return `/${cleanPath}`;
+}
+
 /**
  * Centralized image registry. Every image used across the site is defined
  * here so imagery can be swapped for licensed/real photography later
@@ -29,7 +37,7 @@ export const images = {
       alt: "Modern dental treatment room with advanced equipment",
     } satisfies ImageAsset,
     interior: {
-      src: "/spreadingSmiles/smile 23.jpeg",
+      src: localImage("spreadingSmiles/smile 23.jpeg"),
       alt: "Elegant interior of a premium dental clinic",
     } satisfies ImageAsset,
     dentistAtWork: {
@@ -61,17 +69,17 @@ export const images = {
       alt: "Bamboo toothbrushes representing dental hygiene and aftercare",
     } satisfies ImageAsset,
     map: {
-      src: "/spreadingSmiles/map.jpeg",
+      src: localImage("spreadingSmiles/map.jpeg"),
       alt: "World map showing international patients from across the globe choosing Spreading Smiles in Noida, India",
     } satisfies ImageAsset,
     pricing: {
-      src: "/spreadingSmiles/pricing qw.jpeg",
+      src: localImage("spreadingSmiles/pricing qw.jpeg"),
       alt: "Dental treatment pricing comparison chart showing savings",
     } satisfies ImageAsset,
   },
   india: {
     tajMahal: {
-      src: "/spreadingSmiles/taj mahal.jpg",
+      src: localImage("spreadingSmiles/taj mahal.jpg"),
       alt: "The Taj Mahal, one of India's iconic landmarks",
     } satisfies ImageAsset,
     tajMahalWater: {
@@ -95,11 +103,11 @@ export const images = {
       alt: "Historic Indian architecture and monuments",
     } satisfies ImageAsset,
     hawaMahal: {
-      src: "/spreadingSmiles/jaipur.jpg",
+      src: localImage("spreadingSmiles/jaipur.jpg"),
       alt: "Hawa Mahal (Palace of Winds) in Jaipur, the Pink City",
     } satisfies ImageAsset,
     mathuraVrindavan: {
-      src: "/spreadingSmiles/mathura.jpg",
+      src: localImage("spreadingSmiles/mathura.jpg"),
       alt: "Illuminated temple at night in Mathura and Vrindavan",
     } satisfies ImageAsset,
   },
@@ -121,7 +129,7 @@ export const images = {
       alt: "Airport terminal where patients are greeted on arrival",
     } satisfies ImageAsset,
     flight: {
-      src: "/spreadingSmiles/carvan.png",
+      src: localImage("spreadingSmiles/carvan.png"),
       alt: "Luxury caravan for comfortable travel across India",
     } satisfies ImageAsset,
     coordinatorCall: {
@@ -133,32 +141,32 @@ export const images = {
       alt: "Patient having an online video consultation before travel",
     } satisfies ImageAsset,
     giftBoxes: {
-      src: "/spreadingSmiles/gifting.jpeg",
+      src: localImage("spreadingSmiles/gifting.jpeg"),
       alt: "Black gift boxes with golden ribbons representing the patient referral reward",
     } satisfies ImageAsset,
     gangaArti: {
-      src: "/spreadingSmiles/ganga arti.jpeg",
+      src: localImage("spreadingSmiles/ganga arti.jpeg"),
       alt: "Beautiful Ganga Aarti ceremony with lamps and spiritual atmosphere",
     } satisfies ImageAsset,
   },
   dentists: {
-    d1: { src: "/spreadingSmiles/CEO image.jpeg", alt: "Portrait of Dr. Swati S. Singhal" } satisfies ImageAsset,
+    d1: { src: localImage("spreadingSmiles/CEO image.jpeg"), alt: "Portrait of Dr. Swati S. Singhal" } satisfies ImageAsset,
 
-    d2: { src: "/spreadingSmiles/dentist.jpeg", alt: "Portrait of Dr. Shalini Upadhyay" } satisfies ImageAsset,
+    d2: { src: localImage("spreadingSmiles/dentist.jpeg"), alt: "Portrait of Dr. Shalini Upadhyay" } satisfies ImageAsset,
   },
   treatments: {
-    dentalImplants: { src: "/spreadingSmiles/treatments/Dental implants.png", alt: "Dental implants procedure showing permanent tooth replacement" } satisfies ImageAsset,
-    fullMouthRehab: { src: "/spreadingSmiles/treatments/Full Mouth Rehabilitation.png", alt: "Full mouth rehabilitation treatment for complete restoration" } satisfies ImageAsset,
-    smileMakeover: { src: "/spreadingSmiles/treatments/Smile Makeover.png", alt: "Smile makeover with customized cosmetic treatments" } satisfies ImageAsset,
-    crownsBridges: { src: "/spreadingSmiles/treatments/Crowns & Bridges.png", alt: "Dental crowns and bridges for tooth restoration" } satisfies ImageAsset,
-    braces: { src: "/spreadingSmiles/treatments/braces.jpg", alt: "Orthodontist adjusting braces on a patient's teeth" } satisfies ImageAsset,
-    dentalCrown: { src: "/spreadingSmiles/treatments/dental-crown.jpeg", alt: "3D illustration of a dental crown being fitted over a tooth" } satisfies ImageAsset,
-    dentalCleaning: { src: "/spreadingSmiles/treatments/dental-cleaning.jpg", alt: "Professional dental cleaning and scaling in progress" } satisfies ImageAsset,
-    dentalImplant: { src: "/spreadingSmiles/treatments/dental-implant.jpg", alt: "Dental implant procedure on a single tooth" } satisfies ImageAsset,
-    rootCanal: { src: "/spreadingSmiles/treatments/root-canal.jpg", alt: "Root canal treatment being performed by a dentist" } satisfies ImageAsset,
-    teethWhitening: { src: "/spreadingSmiles/treatments/teeth-whitening.jpg", alt: "Teeth whitening treatment for a brighter smile" } satisfies ImageAsset,
-    toothExtraction: { src: "/spreadingSmiles/treatments/tooth-extraction.jpg", alt: "Dentist performing a tooth extraction" } satisfies ImageAsset,
-    toothFilling: { src: "/spreadingSmiles/treatments/tooth-filling.jpg", alt: "Composite tooth filling procedure" } satisfies ImageAsset,
+    dentalImplants: { src: localImage("spreadingSmiles/treatments/Dental implants.png"), alt: "Dental implants procedure showing permanent tooth replacement" } satisfies ImageAsset,
+    fullMouthRehab: { src: localImage("spreadingSmiles/treatments/Full Mouth Rehabilitation.png"), alt: "Full mouth rehabilitation treatment for complete restoration" } satisfies ImageAsset,
+    smileMakeover: { src: localImage("spreadingSmiles/treatments/Smile Makeover.png"), alt: "Smile makeover with customized cosmetic treatments" } satisfies ImageAsset,
+    crownsBridges: { src: localImage("spreadingSmiles/treatments/Crowns & Bridges.png"), alt: "Dental crowns and bridges for tooth restoration" } satisfies ImageAsset,
+    braces: { src: localImage("spreadingSmiles/treatments/braces.jpg"), alt: "Orthodontist adjusting braces on a patient's teeth" } satisfies ImageAsset,
+    dentalCrown: { src: localImage("spreadingSmiles/treatments/dental-crown.jpeg"), alt: "3D illustration of a dental crown being fitted over a tooth" } satisfies ImageAsset,
+    dentalCleaning: { src: localImage("spreadingSmiles/treatments/dental-cleaning.jpg"), alt: "Professional dental cleaning and scaling in progress" } satisfies ImageAsset,
+    dentalImplant: { src: localImage("spreadingSmiles/treatments/dental-implant.jpg"), alt: "Dental implant procedure on a single tooth" } satisfies ImageAsset,
+    rootCanal: { src: localImage("spreadingSmiles/treatments/root-canal.jpg"), alt: "Root canal treatment being performed by a dentist" } satisfies ImageAsset,
+    teethWhitening: { src: localImage("spreadingSmiles/treatments/teeth-whitening.jpg"), alt: "Teeth whitening treatment for a brighter smile" } satisfies ImageAsset,
+    toothExtraction: { src: localImage("spreadingSmiles/treatments/tooth-extraction.jpg"), alt: "Dentist performing a tooth extraction" } satisfies ImageAsset,
+    toothFilling: { src: localImage("spreadingSmiles/treatments/tooth-filling.jpg"), alt: "Composite tooth filling procedure" } satisfies ImageAsset,
   },
   patients: {
     p1: { src: unsplash("photo-1633332755192-727a05c4013d", 400), alt: "Portrait of James, a patient from the UK" } satisfies ImageAsset,
@@ -178,7 +186,7 @@ export const caseStudyImages: ImageAsset[] = Array.from(
   (_, i) => {
     const n = String(i + 1).padStart(2, "0");
     return {
-      src: `/spreadingSmiles/case-study/case-study-${n}.jpeg`,
+      src: localImage(`spreadingSmiles/case-study/case-study-${n}.jpeg`),
       alt: `Spreading Smiles case study photo ${i + 1}`,
     } satisfies ImageAsset;
   }
