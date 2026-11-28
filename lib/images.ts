@@ -10,8 +10,8 @@ function unsplash(id: string, w = 1600, q = 80): string {
 // Helper function to handle local image paths
 // Works with or without basePath in next.config.ts
 function localImage(path: string): string {
-  // Remove leading slash if present
-  const cleanPath = path.startsWith('/') ? path.slice(1) : path;
+  // Remove 'spreadingSmiles/' prefix if present, as files are directly in /public
+  const cleanPath = path.replace(/^spreadingSmiles\//, '');
   return `/${cleanPath}`;
 }
 
